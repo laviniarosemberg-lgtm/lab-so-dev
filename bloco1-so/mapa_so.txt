@@ -17,12 +17,16 @@
 14   6   consoles   filesystems  locks     slabinfo      uptime
 15   7   cpuinfo    fs           meminfo   softirqs      version
 2    78  crypto     interrupts   misc      stat          vmallocinfo
+
+--> toda vez que o sitem ainicia, ele cria o /proc, não existindo no disco. Sua função é dizer o PID (Process ID): o identificador único de um processo em execução, que seriam os números que aparecem na tela com esse diretório.
   
 /proc/cpuinfo
 
 hart    : 0
 isa     : rv64acdfimsu
 mmu     : sv48
+
+--> esse diretório diz basicamente o que há em sua CPU, em forma de texto.
 
 /proc/meminfo
   MemTotal:         186324 kB
@@ -60,12 +64,16 @@ VmallocTotal:   67108863 kB
 VmallocUsed:           0 kB
 VmallocChunk:          0 kB
 /proc/uptime
-  
+
+--> o diretório proc/meminfo irá descrever o estado atual da memória RAM.
 
 /bin
 
 2349
-  
+
+--> esse diretório usa dois comandos em sequência, os conectando usando um "|" (pipe). O ls /bin irá listar todos
+os executáveis no comando /bin. O wc -l conta quantas linhas chegaram pelo pipe. O resultado é o número de comandos ali instalados.
+
 /dev
   
 console             ptyd7  ptys3  ptywf   tty31  ttyc5  ttyr1  ttyvd
@@ -145,9 +153,98 @@ ptyd4               ptys0  ptywc  tty29   ttyc2  ttyqe  ttyva  vport0p0
 ptyd5               ptys1  ptywd  tty3    ttyc3  ttyqf  ttyvb  zero
 ptyd6               ptys2  ptywe  tty30   ttyc4  ttyr0  ttyvc
 
+--> esse diretório é capaz de armazenar os dados dos arquivos que representam os hardwares, posssibilitando com  que o usuário possa usar esses arquivos.
+
 /etc
   
+adjtime                      inittab                radvd.conf
+aliases                      inputrc                rc0.d
+alternatives                 iproute2               rc1.d
+appstream.conf               issue                  rc2.d
+asciidoc                     issue.d                rc3.d
+asound.conf                  issue.net              rc4.d
+audit                        kde                    rc5.d
+axelrc                       kernel                 rc6.d
+bash_completion.d            koji.conf              rc.d
+bashrc                       koji.conf.d            rdma
+bindresvport.blacklist       kojid                  rearj.cfg
+binfmt.d                     krb5.conf              redhat-release
+cheat                        krb5.conf.d            request-key.conf
+chkconfig.d                  ld.so.cache            request-key.d
+chrony.conf                  ld.so.conf             resolv.conf
+chrony.keys                  ld.so.conf.d           rhashrc
+cifs-utils                   lftp.conf              rpc
+colordiffrc                  libaudit.conf          rpkg
+crypto-policies              libblockdev            rpkg.conf
+csh.cshrc                    libguestfs-tools.conf  rpm
+csh.login                    libibverbs.d           rpmdevtools
+dblatex                      libnl                  rpmlint
+dbus-1                       libpaper.d             rsyncd.conf
+dconf                        libreport              rwtab.d
+default                      libssh                 sasl2
+depmod.d                     libuser.conf           screenrc
+dhcp                         libvirt                security
+dhcpcd.conf                  locale.conf            selinux
+dhcpcd.duid                  localtime              sensors3.conf
+dillo                        login.defs             sensors.d
+DIR_COLORS                   logrotate.d            services
+DIR_COLORS.256color          lorax                  sestatus.conf
+DIR_COLORS.lightbgcolor      lvm                    setroubleshoot
+dkms                         lynx.cfg               sgml
+dnf                          lynx.lss               shadow
+dnscrypt-proxy.conf          lynx-site.cfg          shadow-
+dnscrypt-proxy.conf.example  machine-id             shells
+dnsmasq.conf                 magic                  skel
+dnsmasq.d                    mailcap                ssh
+dracut.conf                  mail.rc                ssl
+dracut.conf.d                man_db.conf            sssd
+egl                          mc                     statetab.d
+elinks.conf                  mercurial              subgid
+ethertypes                   mke2fs.conf            subversion
+exports                      mock                   sudo.conf
+exports.d                    modprobe.d             sudoers
+extlinux.conf                modules-load.d         sudoers.d
+fakechroot                   motd                   sway
+favicon.png                  motd.d                 swid
+fedora-release               mtab                   sysconfig
+filesystems                  multilib.conf          sysctl.conf
+firewalld                    Muttrc                 sysctl.d
+flexiblasrc                  Muttrc.local           systemd
+flexiblasrc.d                nanorc                 system-release
+fltk                         netconfig              system-release-cpe
+fonts                        NetworkManager         tcsd.conf
+freeipmi                     networks               terminfo
+fstab                        nfs.conf               texlive
+fuse.conf                    nfsmount.conf          tigrc
+fw_env.config                nftables               tmpfiles.d
+gconf                        nsswitch.conf          tpm2-tss
+gcrypt                       nsswitch.conf.bak      Trolltech.conf
+gdbinit                      ntp                    trusted-key.key
+gdbinit.d                    nvme                   udev
+geoclue                      openldap               udisks2
+glances                      opt                    unbound
+glvnd                        os-release             urlview.conf
+gnupg                        pam.d                  usb_modeswitch.conf
+GREP_COLORS                  papersize              vconsole.conf
+groff                        passwd                 vimrc
+group                        passwd-                virc
+group-                       pesign                 virt-builder
+gshadow                      pkcs11                 vulkan
+gshadow-                     pkgconfig              w3m
+gss                          pki                    wgetrc
+gssproxy                     plymouth               X11
+host.conf                    pm                     xattr.conf
+hostname                     polkit-1               xdg
+hosts                        popt.d                 xml
+i3                           printcap               yum.repos.d
+i3status.conf                profile                zlogin
+idmapd.conf                  profile.d              zlogout
+ImageMagick-6                protocols              zprofile
+incron.conf                  pulse                  zshenv
+incron.d                     qemu                   zshrc
+init.d                       qemu-ga
 
+--> esse diretório possui todos os arquivos de configurações presentes no sistema.
 
 # PARTE B — Questão de reflexão
 # A apresentação mostrou que o supervisor controlava o acesso a I/O
@@ -155,3 +252,4 @@ ptyd6               ptys2  ptywe  tty30   ttyc4  ttyr0  ttyvc
 # Em qual diretório do Linux você reconhece essa função?
 
 Resposta:
+ É possível saber essa função por meio do diretório ls /dev (ou somente o /dev).
