@@ -23,10 +23,20 @@ retorno:
 
 # Cole aqui o código de syscall_direto.c que você escreveu:
 
+#include <unistd.h>
+int main() {
+const char msg[] = "Modo usuario -> kernel via write()\n";
+write(1, msg, sizeof(msg) - 1);
+return 0;
+}
+
 [código-fonte]
 
 
 # Cole aqui a linha write(...) da saída de strace ./syscall_direto:
+
+grep: strace.cat: No such file or directory
+strace.txt:write(1, "Modo usuario -> kernel via write"..., 35) = 35
 
 [saída do strace]
 
@@ -38,6 +48,9 @@ retorno:
 #    instruções privilegiadas diretamente? (mínimo 2 frases)
 
 Resposta 1:
+
+O programa de usuário faz com que, quando for preciso acessar alguma informação, ele redirecione e chame o sistema (system call), como se fosse uma solicitação de trabalho.
+Depois, ele acessa o Kernel, onde confirma e operaciona as instruções
 
 
 # 2. Compare write(fd, buffer, tamanho) com o "programa de canal"
